@@ -1,7 +1,7 @@
 # CoreCoast design system
 
-Site: https://corecoastcorp.com, a B2B exporter of whole Indian spices that ships by
-air and by sea. Visitors are importers, wholesalers and procurement teams who
+Site: https://corecoastcorp.com, a B2B exporter of Indian spices and agri-produce
+(tea, coffee, natural rubber, coconut, Ayurvedic herbs) that ships by air and by sea. Visitors are importers, wholesalers and procurement teams who
 want to check that the exporter is real, see the range and grades, and request
 a quote.
 
@@ -161,8 +161,10 @@ last step is `--saffron`. Six across, then three, then one.
 
 ## Imagery and icons
 
-- **Photos**: macro close-ups of whole spices, dark and evenly lit, cropped
-  760:520. Serve with `srcset` (480, 800, 1200, 1600) in WebP or AVIF, so phones
+- **Photos**: close-ups of the produce itself (spices, tea, coffee beans, rubber
+  sheet, coconut, herbs), filling the frame, cropped 760:520. Replace the
+  Wikimedia Commons stand-ins with your own lot photos when you have them, and
+  keep the credit list in the footer for any photo that needs one. Serve with `srcset` (480, 800, 1200, 1600) in WebP or AVIF, so phones
   don't download the 1600px JPEGs (currently 130–390 KB each).
 - **Logo**: use an SVG (the current PNG is 100 KB for a 46px-tall mark). Keep
   the "Trade without borders" tagline out of the header; at 46px it's unreadable.

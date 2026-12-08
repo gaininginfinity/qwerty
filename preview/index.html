@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CoreCoast</title>
-<meta name="description" content="CoreCoast: whole Indian spices, flown or shipped. Explore our spice, sea, air, quality and enquiry desks.">
+<meta name="description" content="CoreCoast: Indian spices, tea, coffee, natural rubber, coconut and Ayurvedic herbs, flown or shipped from Kerala. Explore our produce, sea, air, quality and enquiry desks.">
 <meta name="theme-color" content="#EEF2F6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CoreCoast">
-<meta property="og:description" content="Whole spices, flown or shipped. Black pepper, cardamom, cloves, cinnamon, nutmeg &amp; mace, star anise.">
+<meta property="og:description" content="Spices and agri-produce, flown or shipped: pepper, cardamom, cloves, cinnamon, nutmeg &amp; mace, star anise, tea, coffee, natural rubber, coconut and Ayurvedic herbs.">
 <meta property="og:image" content="https://corecoastcorp.com/img/market.jpg">
 <link rel="icon" type="image/png" href="img/corecoast-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,6 +217,19 @@ section.band{padding-block:clamp(64px,9vw,110px)}
 .desk dd{margin:0}
 .desk button{align-self:flex-start;border:0;background:none;padding:0;min-height:var(--target-min);margin-bottom:-12px;font:600 14px var(--body);color:var(--saffron-deep);cursor:pointer}
 .spices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 24px}
+.filt button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font:600 var(--fs-small) var(--body);cursor:pointer}
+.filt button span{font:var(--fs-label) var(--mono);color:var(--muted)}
+.filt button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filt button[aria-pressed="true"] span{color:#cfd8e3}
+.sp.ask{justify-content:center;padding:28px 24px;gap:12px;background:var(--bg);border-style:dashed;border-color:var(--border-strong)}
+.sp.ask h3{font-size:var(--fs-h3)}
+.sp.ask p{color:var(--muted);font-size:var(--fs-body-sm)}
+.sp.ask a{align-self:flex-start;display:inline-flex;align-items:center;min-height:var(--target-min);font-weight:600;color:var(--saffron-deep)}
+footer .credits{flex-basis:100%}
+footer details summary{cursor:pointer;width:max-content;min-height:32px}
+footer details ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+footer details a{color:var(--saffron-deep)}
 @media (max-width:980px){.spices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.spices{grid-template-columns:1fr}}
 .sp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -305,11 +318,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 <body>
 <header class="bar">
   <a class="logo" href="#top" aria-label="CoreCoast, home"><img src="img/corecoast-logo-sm.png" alt="CoreCoast, trade without borders" width="900" height="264"></a>
-  <nav aria-label="Main"><a href="#desks">Desks</a><a href="#spices">Spices</a><a href="#process">How we ship</a><a href="#quality">Quality</a><a href="#enquiry">Contact</a></nav>
+  <nav aria-label="Main"><a href="#desks">Desks</a><a href="#spices">Products</a><a href="#process">How we ship</a><a href="#quality">Quality</a><a href="#enquiry">Contact</a></nav>
   <button type="button" class="menu" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <a class="quote" href="#enquiry"><span><span class="long">Request a</span><span class="short">Get a</span> quote</span> <span aria-hidden="true">→</span></a>
 </header>
-<nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="#desks">Desks</a><a href="#spices">Spices</a><a href="#process">How we ship</a><a href="#quality">Quality</a><a href="#enquiry">Contact</a></nav>
+<nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="#desks">Desks</a><a href="#spices">Products</a><a href="#process">How we ship</a><a href="#quality">Quality</a><a href="#enquiry">Contact</a></nav>
 
 <main id="top">
   <section class="stage" id="stage" aria-label="Our export hub">
@@ -319,8 +332,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
     <div class="pop" id="pop" hidden role="dialog" aria-live="polite"><button type="button" id="popX" aria-label="Close">×</button><h3 id="popT"></h3><ul id="popL"></ul></div>
     <article class="card" id="card" aria-live="polite">
       <p class="eyebrow" id="cardEy">CoreCoast</p>
-      <h1 id="cardT">Whole spices, flown or shipped</h1>
-      <p id="cardP">We source pepper, cardamom, cloves and more from India's spice belt, grade every lot to your specification, and send it by air or by sea.</p>
+      <h1 id="cardT">Spices and agri-produce, flown or shipped</h1>
+      <p id="cardP">We source spices, tea, coffee, coconut, natural rubber and Ayurvedic herbs from South India, grade every lot to your specification, and send it by air or by sea.</p>
       <dl id="cardD"></dl>
       <div class="row"><a class="btn sol" href="#desks">Desk details</a><a class="btn sf" href="#enquiry">Request a quote →</a></div>
       <button type="button" class="cardx" id="cardX" aria-label="Close">×</button>
@@ -342,7 +355,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 
   <section class="band white" id="spices">
     <div class="wrap">
-      <div class="head"><div><p class="eyebrow">02 · The range</p><h2>Whole spices first. Always whole.</h2></div><p>Whole spices keep their oil and aroma through a long sea voyage. Tap a photo to see it in 4K.</p></div>
+      <div class="head"><div><p class="eyebrow">02 · The range</p><h2>Spices first. Then the rest of the farm belt.</h2></div><p>Whole spices from the hills, tea and coffee from the high ranges, rubber and coconut from the plains, and cultivated Ayurvedic herbs. Tap a photo to see it full size.</p></div>
+      <div class="filt" id="rangeFilter" role="group" aria-label="Show products"></div>
       <div class="spices" id="spiceCards"></div>
     </div>
   </section>
@@ -419,7 +433,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
   </section>
 </main>
 
-<footer><div class="wrap"><span><b style="color:var(--ink)">CoreCoast Corp LLP</b> · Indian spices &amp; agri-produce, by air and by sea</span><span class="mono" style="font-size:12px">© 2026 CoreCoast Corp LLP · Photos: Pexels</span></div></footer>
+<footer><div class="wrap"><span><b style="color:var(--ink)">CoreCoast Corp LLP</b> · Indian spices &amp; agri-produce, by air and by sea</span><span class="mono" style="font-size:12px">© 2026 CoreCoast Corp LLP · Photos: Pexels and Wikimedia Commons</span><details class="credits" id="credits"><summary>Photo credits</summary><ul id="creditList"></ul></details></div></footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Spice photo"><img id="lbImg" alt=""><p id="lbCap"></p><button class="btn sol" type="button" id="lbClose">Close ✕</button></dialog>
 
@@ -444,9 +458,9 @@ const ICON = {
   enquiry:'<path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="1.8"/>'
 };
 const DESKS = [
-  {key:'spices', label:'Spices', title:'Whole spices, graded at origin',
-   text:'Pepper, cardamom, cloves, cinnamon, nutmeg & mace and star anise are machine-cleaned, sorted and moisture-checked before they are bagged.',
-   facts:[['Range','6 whole spices + agri-produce'],['Packing','25 / 50 kg PP or jute bags'],['Samples','Pre-shipment, with spec sheet']],
+  {key:'spices', label:'Produce', title:'Graded at origin',
+   text:'Spices, tea, coffee, coconut, natural rubber and Ayurvedic herbs are cleaned, sorted and checked against your specification before they are packed.',
+   facts:[['Range','6 spices + 5 agri-produce lines'],['Packing','Jute, PP or paper sacks, bales, cartons'],['Samples','Pre-shipment, with spec sheet']],
    view:{x:2, y:4, z:12, h:80},
    pins:[{p:[-6, 15, 14], t:'CoreCoast warehouse', l:['Machine cleaning, sorting and grading','Moisture-checked before bagging','Cartons, vacuum packs or your private label']},
          {p:[-7, 6, 24], t:'Loaded at the dock', l:['Containers stuffed and sealed at origin','Trucked to the port or the air cargo terminal']}]},
@@ -476,7 +490,7 @@ const DESKS = [
   {key:'enquiry', label:'Enquiry desk', title:'Tell us where it\'s going',
    text:'Send the product, grade, volume and port. We reply with a price, a sample offer and lead time.',
    facts:[['Terms','FOB, CFR or CIF'],['Hours','Mon–Sat, 9:30–18:30 IST'],['Reply','Price, sample offer, lead time']],
-   view:{x:24, y:6, z:-36, h:64},
+   view:{x:8, y:4, z:8, h:140},
    pins:[{p:[24, 23, -40], t:'CoreCoast head office', l:['One contact from enquiry to bill of lading','Quotes for air, sea or both','Use the form below to start']}]}
 ];
 const SPICES = [
@@ -487,6 +501,20 @@ const SPICES = [
   {key:'nutmeg', name:'Nutmeg & Mace', bot:'Myristica fragrans', hs:'0908 11 / 21', desc:'Shelled and in-shell nutmeg, plus whole mace blades in red and golden shades.', f:[['Formats','In-shell, shelled, mace'],['Origin','Kerala']]},
   {key:'anise', name:'Star Anise', bot:'Illicium verum', hs:'0909 61', desc:'Whole, eight-pointed stars with low broken content, sorted for appearance.', f:[['Grades','Whole, broken'],['Origin','Sourced partner lots']]}
 ];
+// agri-produce photos are stand-ins from Wikimedia Commons, credited in the lightbox and the footer
+const AGRI = [
+  {key:'rubber', name:'Natural Rubber', bot:'Hevea brasiliensis', hs:'4001 21 / 22', tag:'Sheet · Block', desc:'Ribbed smoked sheets and block rubber from Kerala\'s estates, baled for tyre and rubber-goods makers.', f:[['Grades','RSS 1X–5, ISNR 10, ISNR 20'],['Origin','Kottayam, Pathanamthitta, Kollam']],
+   credit:{t:'RSS 3', by:'Vis M', lic:'CC0', url:'https://commons.wikimedia.org/wiki/File:RSS_3.jpg'}},
+  {key:'tea', name:'Tea', bot:'Camellia sinensis', hs:'0902 30 / 40', tag:'Orthodox · CTC', desc:'Orthodox and CTC black tea from the high ranges, shipped in bulk paper sacks or packed to your brand.', f:[['Grades','OP, BOP, FBOP; CTC BP, PF, Dust'],['Origin','Munnar, Wayanad, Nilgiris']],
+   credit:{t:'Darjeeling, India, Fermented tea leaves', by:'Vyacheslav Argenberg', lic:'CC BY 4.0', url:'https://commons.wikimedia.org/wiki/File:Darjeeling,_India,_Fermented_tea_leaves.jpg'}},
+  {key:'coffee', name:'Coffee', bot:'Coffea arabica, C. canephora', hs:'0901 11', tag:'Green · Unroasted', desc:'Green Arabica and Robusta, washed and natural, graded by screen size, plus Monsooned Malabar from the coast.', f:[['Grades','Plantation A, Cherry AB, Monsooned Malabar AA'],['Origin','Wayanad, Kodagu, Chikmagalur']],
+   credit:{t:'Green Coffee Beans', by:'Michael Allen Smith', lic:'CC BY-SA 2.0', url:'https://commons.wikimedia.org/wiki/File:Green_Coffee_Beans_(4075921494).jpg'}},
+  {key:'coconut', name:'Coconut', bot:'Cocos nucifera', hs:'0801 11–19', tag:'Fresh · Desiccated', desc:'Semi-husked mature coconuts and desiccated coconut from Kerala\'s coastal belt, for food processors and wholesale markets.', f:[['Formats','Semi-husked, de-husked, desiccated'],['Origin','Kerala, Tamil Nadu']],
+   credit:{t:'Coconuts - single and cracked open', by:'Ivar Leidus', lic:'CC BY-SA 4.0', url:'https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg'}},
+  {key:'herbs', name:'Ayurvedic Herbs', bot:'Ashwagandha, moringa, tulsi, shatavari', hs:'1211 90', tag:'Dried · Cultivated', desc:'Dried roots and leaves for Ayurvedic, nutraceutical and botanicals buyers, cleaned and lab-tested lot by lot.', f:[['Formats','Whole, cut & sifted, powder'],['Sourcing','Cultivated lots only']],
+   credit:{t:'Ashwagandha Root', by:'Formulatehealth.com', lic:'CC BY 2.0', url:'https://commons.wikimedia.org/wiki/File:Ashwagandha_Root.jpg'}}
+];
+const RANGE = [...SPICES.map(x => ({...x, g:'spice', dir:'spices'})), ...AGRI.map(x => ({...x, g:'agri', dir:'agri'}))];
 
 /* ---------- tabs, desk card, content cards ---------- */
 let toDesk = () => {};                                   // scrolls the page to a desk once the model exists
@@ -530,14 +558,23 @@ function select(i){
   $('#pop').hidden = true;
 }
 
-SPICES.forEach(s => {
-  const c = document.createElement('article'); c.className = 'sp';
-  c.innerHTML = `<button type="button" class="shot" aria-label="View ${s.name} photo in 4K"><img src="img/spices/${s.key}-1600.jpg" srcset="img/spices/${s.key}-800.jpg 800w, img/spices/${s.key}-1600.jpg 1600w" sizes="(max-width:600px) calc(100vw - 32px), (max-width:980px) 50vw, 380px" alt="${s.name}, close up" width="760" height="520" loading="lazy"><span>4K</span></button>
-    <div class="body"><div class="top"><span class="eyebrow">Whole · Raw</span><span class="hs">HS ${s.hs}</span></div><h3>${s.name}</h3><p class="bot">${s.bot}</p><p>${s.desc}</p>
+RANGE.forEach(s => {
+  const c = document.createElement('article'); c.className = 'sp'; c.dataset.g = s.g;
+  c.innerHTML = `<button type="button" class="shot" aria-label="Enlarge ${s.name} photo"><img src="img/${s.dir}/${s.key}-1600.jpg" srcset="img/${s.dir}/${s.key}-800.jpg 800w, img/${s.dir}/${s.key}-1600.jpg 1600w" sizes="(max-width:600px) calc(100vw - 32px), (max-width:980px) 50vw, 380px" alt="${s.name}, close up" width="760" height="520" loading="lazy"><span>Zoom</span></button>
+    <div class="body"><div class="top"><span class="eyebrow">${s.tag || 'Whole · Raw'}</span><span class="hs">HS ${s.hs}</span></div><h3>${s.name}</h3><p class="bot">${s.bot}</p><p>${s.desc}</p>
     <dl>${s.f.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
-  c.querySelector('.shot').addEventListener('click', () => { $('#lbImg').src = `img/spices/${s.key}-4k.jpg`; $('#lbImg').alt = s.name; $('#lbCap').textContent = `${s.name} · Photo: Pexels`; $('#lightbox').showModal(); });
+  c.querySelector('.shot').addEventListener('click', () => { $('#lbImg').src = `img/${s.dir}/${s.key}-4k.jpg`; $('#lbImg').alt = s.name; $('#lbCap').textContent = `${s.name} · Photo: ${s.credit ? `${s.credit.by}, ${s.credit.lic}, Wikimedia Commons` : 'Pexels'}`; $('#lightbox').showModal(); });
   $('#spiceCards').appendChild(c);
 });
+{ const ask = document.createElement('article'); ask.className = 'sp ask'; ask.dataset.g = 'ask';
+  ask.innerHTML = '<p class="eyebrow">Not listed?</p><h3>Ask for it</h3><p>Looking for another South Indian commodity? Send the product and spec, and we will tell you whether we can source it.</p><a href="#enquiry">Send an enquiry →</a>';
+  $('#spiceCards').appendChild(ask); }
+const filt = $('#rangeFilter'), GROUPS = [['all', 'All'], ['spice', 'Spices'], ['agri', 'Agri-produce']];
+filt.innerHTML = GROUPS.map(([g, l]) => `<button type="button" data-g="${g}" aria-pressed="${g === 'all'}">${l} <span>${g === 'all' ? RANGE.length : RANGE.filter(x => x.g === g).length}</span></button>`).join('');
+filt.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.g;
+  filt.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#spiceCards').querySelectorAll('[data-g]').forEach(c => { c.hidden = !(g === 'all' || c.dataset.g === g || (c.dataset.g === 'ask' && g === 'agri')); }); });
+$('#creditList').innerHTML = AGRI.map(x => `<li>${x.name}: “${x.credit.t}” by ${x.credit.by}, <a href="${x.credit.url}" target="_blank" rel="noopener">${x.credit.lic}</a>, via Wikimedia Commons, cropped</li>`).join('') + '<li>Spice photos: Pexels</li>';
 $('#lbClose').addEventListener('click', () => $('#lightbox').close());
 $('#lightbox').addEventListener('click', e => { if (e.target === $('#lightbox')) $('#lightbox').close(); });
 
@@ -1984,7 +2021,7 @@ $('#lightbox').addEventListener('click', e => { if (e.target === $('#lightbox'))
   const span = () => Math.max(1, stage.offsetHeight - innerHeight);
   const deskAt = () => clamp(-stage.getBoundingClientRect().top / span(), 0, 1) * (ND - 1);
   let fT = deskAt(), fS = fT, mx = 0, my = 0, lookX = 0, lookY = 0;
-  addEventListener('scroll', () => { fT = deskAt(); }, {passive:true}); addEventListener('resize', () => { fT = deskAt(); });
+  addEventListener('scroll', () => { fT = deskAt(); mx = my = 0; }, {passive:true});   // scrolling re-centres the view, so a resting cursor can't tilt it addEventListener('resize', () => { fT = deskAt(); });
   toDesk = i => scrollTo({top:stage.getBoundingClientRect().top + scrollY + i / (ND - 1) * span(), behavior:REDUCE ? 'auto' : 'smooth'});
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
   // between two desks the camera moves through the middle 60% of the scroll and holds still at either end
@@ -2091,7 +2128,8 @@ select(0);
 
 /* ---------- enquiry ---------- */
 const sel = $('#f-product');
-SPICES.forEach(s => sel.add(new Option(s.name)));
+[['Spices', SPICES], ['Agri-produce', AGRI]].forEach(([label, list]) => { const og = document.createElement('optgroup'); og.label = label; list.forEach(x => og.appendChild(new Option(x.name))); sel.appendChild(og); });
+sel.add(new Option('Something else (say below)'));
 sel.add(new Option('Other (describe below)'));
 // the enquiry opens in the visitor's own email app, addressed and filled in; web mail and copy are there for computers without one
 const MAIL_TO = 'info@corecoastcorp.com', form = $('#quote');
