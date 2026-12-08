@@ -331,7 +331,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
     <article class="card" id="card" aria-live="polite">
       <p class="eyebrow" id="cardEy">CoreCoast</p>
       <h1 id="cardT">Spices and agri-produce, flown or shipped</h1>
-      <p id="cardP">We source spices, tea, coffee, coconut, honey, natural rubber and Ayurvedic herbs from South India, grade every lot to your specification, and send it by air or by sea.</p>
+      <p id="cardP">We source spices, tea, coffee, coconut, honey, natural rubber and Ayurvedic herbs from Kerala and across India, grade every lot to your specification, and send it by air or by sea.</p>
       <dl id="cardD"></dl>
       <div class="row"><a class="btn sol" href="#desks">Desk details</a><a class="btn sf" href="#enquiry">Request a quote →</a></div>
       <button type="button" class="cardx" id="cardX" aria-label="Close">×</button>
@@ -353,10 +353,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 
   <section class="band white" id="spices">
     <div class="wrap">
-      <div class="head"><div><p class="eyebrow">02 · The range</p><h2>Spices first. Then the rest of the farm belt.</h2></div><p>Whole spices from the hills, tea and coffee from the high ranges, rubber, coconut and honey from the plains, and cultivated Ayurvedic herbs. Tap a photo to see it full size.</p></div>
+      <div class="head"><div><p class="eyebrow">02 · The range</p><h2>Spices first. Then the rest of the farm belt.</h2></div><p>Sourced in Kerala and across India: whole spices, tea, coffee, natural rubber, coconut, honey and cultivated Ayurvedic herbs. Tap a photo to see it full size.</p></div>
       <div class="filt" id="rangeFilter" role="group" aria-label="Show products"></div>
       <div class="spices" id="spiceCards"></div>
-      <p class="askline">Looking for another South Indian commodity? <a href="#enquiry">Send the product and spec →</a></p>
+      <p class="askline">Looking for another Indian commodity? <a href="#enquiry">Send the product and spec →</a></p>
     </div>
   </section>
 
@@ -493,24 +493,24 @@ const DESKS = [
    pins:[{p:[24, 23, -40], t:'CoreCoast head office', l:['One contact from enquiry to bill of lading','Quotes for air, sea or both','Use the form below to start']}]}
 ];
 const SPICES = [
-  {key:'pepper', name:'Black Pepper', bot:'Piper nigrum', hs:'0904 11', desc:'Malabar and Tellicherry styles, bold and sun-dried, graded by berry size and litre weight.', f:[['Grades','TGSEB, TGEB, MG1, 500–580 g/l'],['Origin','Kerala, Karnataka']]},
-  {key:'cardamom', name:'Green Cardamom', bot:'Elettaria cardamomum', hs:'0908 31', desc:'Bright green, uniformly bold pods with high volatile oil content. Sorted by pod diameter.', f:[['Grades','8 mm+, 7–8 mm, 6–7 mm'],['Origin','Idukki, Kerala']]},
-  {key:'cloves', name:'Cloves', bot:'Syzygium aromaticum', hs:'0907 10', desc:'Hand-picked, headed buds with a deep reddish-brown colour and strong eugenol aroma.', f:[['Grades','Hand-picked, FAQ'],['Origin','Kerala, Tamil Nadu']]},
-  {key:'cinnamon', name:'Cinnamon & Cassia', bot:'Cinnamomum spp.', hs:'0906 11', desc:'Quills, cuts and broken bark for food processors, blenders and retail packers.', f:[['Formats','Quills, cuts, broken'],['Origin','South India']]},
-  {key:'nutmeg', name:'Nutmeg & Mace', bot:'Myristica fragrans', hs:'0908 11 / 21', desc:'Shelled and in-shell nutmeg, plus whole mace blades in red and golden shades.', f:[['Formats','In-shell, shelled, mace'],['Origin','Kerala']]},
-  {key:'anise', name:'Star Anise', bot:'Illicium verum', hs:'0909 61', desc:'Whole, eight-pointed stars with low broken content, sorted for appearance.', f:[['Grades','Whole, broken'],['Origin','Sourced partner lots']]}
+  {key:'pepper', name:'Black Pepper', bot:'Piper nigrum', hs:'0904 11', desc:'Malabar and Tellicherry styles, bold and sun-dried, graded by berry size and litre weight.', f:[['Grades','TGSEB, TGEB, MG1, 500–580 g/l'],['Origin','Kerala and across India']]},
+  {key:'cardamom', name:'Green Cardamom', bot:'Elettaria cardamomum', hs:'0908 31', desc:'Bright green, uniformly bold pods with high volatile oil content. Sorted by pod diameter.', f:[['Grades','8 mm+, 7–8 mm, 6–7 mm'],['Origin','Kerala and across India']]},
+  {key:'cloves', name:'Cloves', bot:'Syzygium aromaticum', hs:'0907 10', desc:'Hand-picked, headed buds with a deep reddish-brown colour and strong eugenol aroma.', f:[['Grades','Hand-picked, FAQ'],['Origin','Kerala and across India']]},
+  {key:'cinnamon', name:'Cinnamon & Cassia', bot:'Cinnamomum spp.', hs:'0906 11', desc:'Quills, cuts and broken bark for food processors, blenders and retail packers.', f:[['Formats','Quills, cuts, broken'],['Origin','Kerala and across India']]},
+  {key:'nutmeg', name:'Nutmeg & Mace', bot:'Myristica fragrans', hs:'0908 11 / 21', desc:'Shelled and in-shell nutmeg, plus whole mace blades in red and golden shades.', f:[['Formats','In-shell, shelled, mace'],['Origin','Kerala and across India']]},
+  {key:'anise', name:'Star Anise', bot:'Illicium verum', hs:'0909 61', desc:'Whole, eight-pointed stars with low broken content, sorted for appearance.', f:[['Grades','Whole, broken'],['Origin','Kerala and across India']]}
 ];
 // agri-produce photos are stand-ins from Wikimedia Commons, credited in the lightbox and the footer
 const AGRI = [
-  {key:'rubber', name:'Natural Rubber', bot:'Hevea brasiliensis', hs:'4001 21 / 22', tag:'Sheet · Block', desc:'Ribbed smoked sheets and block rubber from Kerala\'s estates, baled for tyre and rubber-goods makers.', f:[['Grades','RSS 1X–5, ISNR 10, ISNR 20'],['Origin','Kottayam, Pathanamthitta, Kollam']],
+  {key:'rubber', name:'Natural Rubber', bot:'Hevea brasiliensis', hs:'4001 21 / 22', tag:'Sheet · Block', desc:'Ribbed smoked sheets and block rubber from Kerala\'s estates, baled for tyre and rubber-goods makers.', f:[['Grades','RSS 1X–5, ISNR 10, ISNR 20'],['Origin','Kerala and across India']],
    credit:{t:'Rubber sheet', by:'Sivahari', lic:'CC BY-SA 3.0', url:'https://commons.wikimedia.org/wiki/File:Rubber_sheet.JPG'}},
-  {key:'tea', name:'Tea', bot:'Camellia sinensis', hs:'0902 30 / 40', tag:'Orthodox · CTC', desc:'Orthodox and CTC black tea from the high ranges, shipped in bulk paper sacks or packed to your brand.', f:[['Grades','OP, BOP, FBOP; CTC BP, PF, Dust'],['Origin','Munnar, Wayanad, Nilgiris']],
+  {key:'tea', name:'Tea', bot:'Camellia sinensis', hs:'0902 30 / 40', tag:'Orthodox · CTC', desc:'Orthodox and CTC black tea from the high ranges, shipped in bulk paper sacks or packed to your brand.', f:[['Grades','OP, BOP, FBOP; CTC BP, PF, Dust'],['Origin','Kerala and across India']],
    credit:{t:'A Moment of Tea Tradition', by:'Maliqbhai', lic:'CC BY-SA 4.0', url:'https://commons.wikimedia.org/wiki/File:A_Moment_of_Tea_Tradition.jpg'}},
-  {key:'coffee', name:'Coffee', bot:'Coffea arabica, C. canephora', hs:'0901 11', tag:'Green · Unroasted', desc:'Green Arabica and Robusta, washed and natural, graded by screen size, plus Monsooned Malabar from the coast.', f:[['Grades','Plantation A, Cherry AB, Monsooned Malabar AA'],['Origin','Wayanad, Kodagu, Chikmagalur']],
-   credit:{t:'Roasted Coffee Beans Texture', by:'freestock.ca', lic:'CC BY-SA 3.0', url:'https://commons.wikimedia.org/wiki/File:Roasted_Coffee_Beans_Texture.jpg'}},
-  {key:'coconut', name:'Coconut', bot:'Cocos nucifera', hs:'0801 11–19', tag:'Fresh · Desiccated', desc:'Semi-husked mature coconuts and desiccated coconut from Kerala\'s coastal belt, for food processors and wholesale markets.', f:[['Formats','Semi-husked, de-husked, desiccated'],['Origin','Kerala, Tamil Nadu']],
+  {key:'coffee', name:'Coffee', bot:'Coffea arabica, C. canephora', hs:'0901 11', tag:'Green · Unroasted', desc:'Green Arabica and Robusta, washed and natural, graded by screen size, plus Monsooned Malabar from the coast.', f:[['Grades','Plantation A, Cherry AB, Monsooned Malabar AA'],['Origin','Kerala and across India']],
+   credit:{t:'Green Bean Coffee', by:'DeaPeaJay', lic:'CC BY-SA 2.0', url:'https://commons.wikimedia.org/wiki/File:Green_Bean_Coffee.jpg'}},
+  {key:'coconut', name:'Coconut', bot:'Cocos nucifera', hs:'0801 11–19', tag:'Fresh · Desiccated', desc:'Semi-husked mature coconuts and desiccated coconut from Kerala\'s coastal belt, for food processors and wholesale markets.', f:[['Formats','Semi-husked, de-husked, desiccated'],['Origin','Kerala and across India']],
    credit:{t:'Coconuts, Shaheed Island, Andamans', by:'Vyacheslav Argenberg', lic:'CC BY 4.0', url:'https://commons.wikimedia.org/wiki/File:Coconuts,_Shaheed_Island,_Andamans.jpg'}},
-  {key:'honey', name:'Honey', bot:'Multiflora and rubber honey', hs:'0409 00', tag:'Raw · Filtered', desc:'Multiflora and rubber-plantation honey from Kerala\'s apiaries, filtered and packed in drums or retail jars.', f:[['Formats','Raw, filtered; drums or jars'],['Origin','Kerala, Kanyakumari']],
+  {key:'honey', name:'Honey', bot:'Multiflora and rubber honey', hs:'0409 00', tag:'Raw · Filtered', desc:'Multiflora and rubber-plantation honey from Kerala\'s apiaries, filtered and packed in drums or retail jars.', f:[['Formats','Raw, filtered; drums or jars'],['Origin','Kerala and across India']],
    credit:{t:'Runny hunny', by:'Scott Bauer, USDA ARS', lic:'Public domain', url:'https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg'}},
   {key:'herbs', name:'Ayurvedic Herbs', bot:'Ashwagandha, moringa, tulsi, shatavari', hs:'1211 90', tag:'Dried · Cultivated', desc:'Dried roots and leaves for Ayurvedic, nutraceutical and botanicals buyers, cleaned and lab-tested lot by lot.', f:[['Formats','Whole, cut & sifted, powder'],['Sourcing','Cultivated lots only']],
    credit:{t:'Ashwagandha Root', by:'Formulatehealth.com', lic:'CC BY 2.0', url:'https://commons.wikimedia.org/wiki/File:Ashwagandha_Root.jpg'}}
