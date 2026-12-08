@@ -1,0 +1,100 @@
+/* CoreCoast design tokens. See DESIGN.md for the role of each token.
+   Drop-in for the <style> block on corecoastcorp.com: it keeps the site's
+   current variable names (--ink, --saffron-deep, --display, --r, ...) as aliases,
+   so replacing the old :root block is enough to apply the color fixes. */
+
+:root {
+  color-scheme: light;
+
+  /* Color: neutrals */
+  --ink: #0B2545;           /* headings, body text, solid buttons, focus ring */
+  --ink-hover: #1B3A63;     /* hover on solid ink buttons */
+  --muted: #55657A;         /* secondary text, data labels */
+  --border-strong: #738499; /* input, select and radio-pill borders (3:1+) */
+  --line: #D9E1EA;          /* decorative dividers and card borders only */
+  --bg: #EEF2F6;            /* page background, input fill on white */
+  --surface: #FFFFFF;       /* cards, header bar, form, white bands */
+
+  /* Color: brand */
+  --saffron: #F4A300;       /* primary action fill, badges, active states. Never text */
+  --saffron-hover: #FFB627; /* hover on saffron fills */
+  --saffron-deep: #8F5B00;  /* saffron as text: links, highlighted words, nav hover */
+  --saffron-tint: #FDEBC2;  /* highlight fills */
+
+  /* Color: status */
+  --success: #1F7A4D;
+  --warning: #8A5A00;
+  --error: #B42318;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --fs-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); /* 36 -> 56 */
+  --fs-h1: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem);   /* 22 -> 30 */
+  --fs-h3: 1.5rem;       /* 24 */
+  --fs-h4: 1.1875rem;    /* 19 */
+  --fs-body: 1rem;       /* 16 */
+  --fs-body-sm: 0.9375rem; /* 15 */
+  --fs-small: 0.875rem;  /* 14 */
+  --fs-label: 0.75rem;   /* 12, mono caps */
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-body: 1.6;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.12em;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section-y: clamp(64px, 9vw, 112px);
+  --wrap: 1200px;
+  --gutter: 16px;
+  --header-offset: 88px;
+
+  /* Shape and depth */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-1: 0 2px 10px rgb(11 37 69 / 0.10);
+  --shadow-2: 0 10px 32px rgb(11 37 69 / 0.16);
+  --focus-ring: 3px solid var(--ink);
+  --target-min: 44px;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-swap: 300ms;
+
+  /* Aliases for the names the live site already uses */
+  --display: var(--font-display);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --r: var(--radius-lg);
+}
+
+@media (min-width: 760px) {
+  :root { --gutter: 24px; }
+}
+
+/* Base rules that apply the DESIGN.md fixes across the page */
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: var(--radius-xs); }
+section[id] { scroll-margin-top: var(--header-offset); }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-height: var(--target-min); border-color: var(--border-strong); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--ink); }
+.seg label { border-color: var(--border-strong); min-height: 40px; }
+.btn { min-height: var(--target-min); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-swap: 0ms; }
+}
